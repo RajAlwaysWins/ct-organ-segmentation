@@ -1,7 +1,7 @@
 {
   "title": "Outlining the Spleen in 3D CT Scans",
   "tag": "Medical image segmentation",
-  "description": "CT scans show the body as a three-dimensional grid. This study tests whether a model can use tissue appearance and anatomical location to outline the spleen in a scan it has never seen.",
+  "description": "I wanted to see if a model that looks at the CT scan could outline the spleen better than a template made from past scans.",
   "finding": "The voxel classifier drew an outline in all four held-out scans with a nonempty spleen reference, but its mean overlap score was only 0.334. When the three scans without an annotated spleen were included, the simpler atlas scored higher because an empty prediction receives full credit when the reference is also empty.",
   "limits": "This is a small, retrospective study of one organ. The model uses a coarse scan grid, and the seven held-out scans include only four with a nonempty reference mask. The results cannot support clinical use.",
   "methods": [
@@ -43,13 +43,13 @@
   "source": "https://doi.org/10.5281/zenodo.10047292",
   "repo": "https://github.com/RajAlwaysWins/ct-organ-segmentation",
   "site": "https://rajalwayswins.github.io/ct-organ-segmentation/",
-  "context_heading": "From CT image features to a 3D organ outline",
+  "context_heading": "Drawing and checking the outline",
   "context": [
-    "A CT scan is made up of small three-dimensional units called voxels. Each voxel records an intensity related to the tissue in that location. The spleen occupies a region of the upper abdomen, so its location and the appearance of neighboring tissue can help identify it. Nearby tissues can have similar intensities, and the part of the body visible in the scan can vary, so either clue can be misleading on its own.",
-    "The research question is whether a model that combines position and local image appearance can produce a better spleen outline on unseen scans than an average outline learned from the training scans. The model makes a prediction at each voxel. The study also asks how the comparison changes when a scan has no spleen marked in its reference outline.",
-    "TotalSegmentator pairs CT volumes with aligned reference masks indicating which voxels belong to each annotated organ. This study uses 30 scans and the spleen masks. The CT intensities and positions supply the model inputs, and the training masks show it which voxels to predict. On seven held-out scans, reference masks let us measure how much the predicted regions overlap the annotated regions. Reporting scans with nonempty references separately shows how well the methods outline a visible, annotated spleen without giving credit for matching empty masks."
+    "The spleen usually sits in the upper left abdomen, but CT scans can cover different parts of the body, and nearby tissues can look similar. I wanted to see whether combining location and tissue appearance would give me a better outline than using a template.",
+    "I used 30 scans from TotalSegmentator, each paired with a reference mask showing where the spleen was marked. I compared an average outline built from the training scans with a model that decides, point by point in 3D, which parts of the scan belong to the spleen.",
+    "I tested both approaches on seven scans they hadn’t seen. Only four had a spleen marked in the reference, so I scored those four separately as well. That way I could see how well each method traced a marked spleen and how much the overall score changed when an empty prediction matched an empty reference."
   ],
-  "related_intro": "All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. CT adds a spatial dimension: the model predicts a three-dimensional region, so the test checks where the outline lands.",
+  "related_intro": "Here I’m checking whether a model can put an outline in the right place. My other projects ask whether it can flag a moment in an EEG, classify a whole ECG, or predict a property of a molecule.",
   "related": [
     [
       "Blood–brain barrier prediction",

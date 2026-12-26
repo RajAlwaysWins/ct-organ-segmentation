@@ -1,10 +1,10 @@
 # Outlining the Spleen in 3D CT Scans
 
-A CT scan is made up of small three-dimensional units called voxels. Each voxel records an intensity related to the tissue in that location. The spleen occupies a region of the upper abdomen, so its location and the appearance of neighboring tissue can help identify it. Nearby tissues can have similar intensities, and the part of the body visible in the scan can vary, so either clue can be misleading on its own.
+The spleen usually sits in the upper left abdomen, but CT scans can cover different parts of the body, and nearby tissues can look similar. I wanted to see whether combining location and tissue appearance would give me a better outline than using a template.
 
-The research question is whether a model that combines position and local image appearance can produce a better spleen outline on unseen scans than an average outline learned from the training scans. The model makes a prediction at each voxel. The study also asks how the comparison changes when a scan has no spleen marked in its reference outline.
+I used 30 scans from TotalSegmentator, each paired with a reference mask showing where the spleen was marked. I compared an average outline built from the training scans with a model that decides, point by point in 3D, which parts of the scan belong to the spleen.
 
-TotalSegmentator pairs CT volumes with aligned reference masks indicating which voxels belong to each annotated organ. This study uses 30 scans and the spleen masks. The CT intensities and positions supply the model inputs, and the training masks show it which voxels to predict. On seven held-out scans, reference masks let us measure how much the predicted regions overlap the annotated regions. Reporting scans with nonempty references separately shows how well the methods outline a visible, annotated spleen without giving credit for matching empty masks.
+I tested both approaches on seven scans they hadn’t seen. Only four had a spleen marked in the reference, so I scored those four separately as well. That way I could see how well each method traced a marked spleen and how much the overall score changed when an empty prediction matched an empty reference.
 
 [Interactive project page](https://rajalwayswins.github.io/ct-organ-segmentation/) · [Aggregate results](reports/metrics.json) · [Reproduce the study](#reproduce-the-study)
 
@@ -46,7 +46,7 @@ Dataset citation: [Wasserthal, TotalSegmentator dataset v2.0.1](https://doi.org/
 
 ## Related studies
 
-All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. CT adds a spatial dimension: the model predicts a three-dimensional region, so the test checks where the outline lands.
+Here I’m checking whether a model can put an outline in the right place. My other projects ask whether it can flag a moment in an EEG, classify a whole ECG, or predict a property of a molecule.
 
 - [Blood–brain barrier prediction](https://rajalwayswins.github.io/blood-brain-barrier-prediction/)
 - [EEG seizure detection](https://rajalwayswins.github.io/eeg-seizure-detection/)
