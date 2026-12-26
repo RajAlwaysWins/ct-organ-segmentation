@@ -1,0 +1,15 @@
+{
+  "title": "Outlining the Spleen in 3D CT Scans",
+  "tag": "Medical image segmentation",
+  "description": "A CT scan is a stack of images that shows the body in three dimensions. This study tests whether a model can identify which parts of the scan belong to the spleen.",
+  "finding": "The voxel classifier drew an outline in all four held-out scans with a nonempty spleen reference, but its mean overlap score was only 0.334. When the three scans without an annotated spleen were included, the simpler atlas scored higher because an empty prediction receives full credit when the reference is also empty.",
+  "limits": "This is a small, retrospective study of one organ. The model uses a coarse scan grid, and the seven held-out scans include only four with a nonempty reference mask. The results cannot support clinical use.",
+  "methods": [["Keep whole scans together","Draw 30 scans from the official TotalSegmentator release. Use 18 for training, five for threshold selection, and seven for testing."],["Predict a 3D outline","Compare an average shape made from training masks with a model that uses a voxel’s position and neighboring CT intensities."],["Check empty references separately","Report overlap on all test scans and on scans where the reference contains a spleen. Export native-resolution predicted masks locally."]],
+  "facts": [["30","CT scans in the study subset"],["7","held-out test scans"]],
+  "metrics": [["dice_present_mean","Dice: spleen present"],["dice_mean","Dice: all test scans"]],
+  "chartnote": "Dice measures overlap between the predicted outline and the reference outline. A score of 1 means they match exactly. Two empty masks are counted as a match only in the all-scans view.",
+  "accent": "#855135",
+  "source": "https://doi.org/10.5281/zenodo.10047292",
+  "repo": "https://github.com/RajAlwaysWins/ct-organ-segmentation",
+  "site": "https://rajalwayswins.github.io/ct-organ-segmentation/"
+}
