@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A CT scan is a stack of images that shows the body in three dimensions. This study tests whether a model can identify which parts of the scan belong to the spleen.">
+<meta name="description" content="CT scans show the body as a three-dimensional grid. This study tests whether a model can use tissue appearance and anatomical location to outline the spleen in a scan it has never seen.">
 <meta property="og:title" content="Outlining the Spleen in 3D CT Scans">
-<meta property="og:description" content="A CT scan is a stack of images that shows the body in three dimensions. This study tests whether a model can identify which parts of the scan belong to the spleen.">
+<meta property="og:description" content="CT scans show the body as a three-dimensional grid. This study tests whether a model can use tissue appearance and anatomical location to outline the spleen in a scan it has never seen.">
 <meta property="og:image" content="https://rajalwayswins.github.io/ct-organ-segmentation/results.png">
 <link rel="canonical" href="https://rajalwayswins.github.io/ct-organ-segmentation/">
 <title>Outlining the Spleen in 3D CT Scans</title>
@@ -30,19 +30,22 @@ button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);co
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}.cards article{padding:1rem;background:var(--panel);border-top:2px solid var(--accent)}h3{margin:0;font-size:1rem}
 .cards p{font-size:.9rem;margin:.4rem 0 0;color:var(--muted)}
 @media(max-width:650px){.hero,.cards{grid-template-columns:1fr}.hero{gap:.8rem}.row{gap:.45rem;grid-template-columns:7rem minmax(0,1fr) 3rem}}
+.study-context p{max-width:70ch;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
 <header><small>Biomedical machine learning</small><a href="https://github.com/RajAlwaysWins/ct-organ-segmentation">View on GitHub ↗</a></header>
-<div class="hero"><div><small>Medical image segmentation</small><h1>Outlining the Spleen in 3D CT Scans</h1><p>A CT scan is a stack of images that shows the body in three dimensions. This study tests whether a model can identify which parts of the scan belong to the spleen.</p></div>
+<div class="hero"><div><small>Medical image segmentation</small><h1>Outlining the Spleen in 3D CT Scans</h1><p>CT scans show the body as a three-dimensional grid. This study tests whether a model can use tissue appearance and anatomical location to outline the spleen in a scan it has never seen.</p></div>
 <aside aria-label="Study facts"><div><strong>30</strong><span>CT scans in the study subset</span></div><div><strong>7</strong><span>held-out test scans</span></div></aside></div>
+<section class="study-context"><h2>From CT image features to a 3D organ outline</h2><p>A CT scan is made up of small three-dimensional units called voxels. Each voxel records an intensity related to the tissue in that location. The spleen occupies a region of the upper abdomen, so its location and the appearance of neighboring tissue can help identify it. Nearby tissues can have similar intensities, and the part of the body visible in the scan can vary, so either clue can be misleading on its own.</p><p>The research question is whether a model that combines position and local image appearance can produce a better spleen outline on unseen scans than an average outline learned from the training scans. The model makes a prediction at each voxel. The study also asks how the comparison changes when a scan has no spleen marked in its reference outline.</p><p>TotalSegmentator pairs CT volumes with aligned reference masks indicating which voxels belong to each annotated organ. This study uses 30 scans and the spleen masks. The CT intensities and positions supply the model inputs, and the training masks show it which voxels to predict. On seven held-out scans, reference masks let us measure how much the predicted regions overlap the annotated regions. Reporting scans with nonempty references separately shows how well the methods outline a visible, annotated spleen without giving credit for matching empty masks.</p></section>
 <section><h2>What the models found</h2><p>The voxel classifier drew an outline in all four held-out scans with a nonempty spleen reference, but its mean overlap score was only 0.334. When the three scans without an annotated spleen were included, the simpler atlas scored higher because an empty prediction receives full credit when the reference is also empty.</p>
 <div class="controls" id="controls" aria-label="Performance measure"></div>
 <div id="chart" class="chart" aria-live="polite"></div>
 <p class="muted">Dice measures overlap between the predicted outline and the reference outline. A score of 1 means they match exactly. Two empty masks are counted as a match only in the all-scans view.</p>
 <noscript><img src="results.png" alt="Model performance comparison" style="max-width:100%"></noscript></section>
 <section><h2>How the study was run</h2><div class="cards"><article><h3>Keep whole scans together</h3><p>Draw 30 scans from the official TotalSegmentator release. Use 18 for training, five for threshold selection, and seven for testing.</p></article><article><h3>Predict a 3D outline</h3><p>Compare an average shape made from training masks with a model that uses a voxel’s position and neighboring CT intensities.</p></article><article><h3>Check empty references separately</h3><p>Report overlap on all test scans and on scans where the reference contains a spleen. Export native-resolution predicted masks locally.</p></article></div><p class="muted">This is a small, retrospective study of one organ. The model uses a coarse scan grid, and the seven held-out scans include only four with a nonempty reference mask. The results cannot support clinical use.</p></section>
+<section class="study-context"><h2>Related studies</h2><p>All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. CT adds a spatial dimension: the model predicts a three-dimensional region, so the test checks where the outline lands.</p><ul><li><a href="https://rajalwayswins.github.io/blood-brain-barrier-prediction/">Blood–brain barrier prediction</a></li><li><a href="https://rajalwayswins.github.io/eeg-seizure-detection/">EEG seizure detection</a></li><li><a href="https://rajalwayswins.github.io/ecg-heart-rhythm-classification/">ECG heart rhythm classification</a></li></ul></section>
 <footer><a href="https://github.com/RajAlwaysWins/ct-organ-segmentation">Code, results, and reproduction steps ↗</a><a href="https://doi.org/10.5281/zenodo.10047292">Data source ↗</a></footer>
 </main>
 <script src="results.js"></script>

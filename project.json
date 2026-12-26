@@ -1,15 +1,67 @@
 {
   "title": "Outlining the Spleen in 3D CT Scans",
   "tag": "Medical image segmentation",
-  "description": "A CT scan is a stack of images that shows the body in three dimensions. This study tests whether a model can identify which parts of the scan belong to the spleen.",
+  "description": "CT scans show the body as a three-dimensional grid. This study tests whether a model can use tissue appearance and anatomical location to outline the spleen in a scan it has never seen.",
   "finding": "The voxel classifier drew an outline in all four held-out scans with a nonempty spleen reference, but its mean overlap score was only 0.334. When the three scans without an annotated spleen were included, the simpler atlas scored higher because an empty prediction receives full credit when the reference is also empty.",
   "limits": "This is a small, retrospective study of one organ. The model uses a coarse scan grid, and the seven held-out scans include only four with a nonempty reference mask. The results cannot support clinical use.",
-  "methods": [["Keep whole scans together","Draw 30 scans from the official TotalSegmentator release. Use 18 for training, five for threshold selection, and seven for testing."],["Predict a 3D outline","Compare an average shape made from training masks with a model that uses a voxel’s position and neighboring CT intensities."],["Check empty references separately","Report overlap on all test scans and on scans where the reference contains a spleen. Export native-resolution predicted masks locally."]],
-  "facts": [["30","CT scans in the study subset"],["7","held-out test scans"]],
-  "metrics": [["dice_present_mean","Dice: spleen present"],["dice_mean","Dice: all test scans"]],
+  "methods": [
+    [
+      "Keep whole scans together",
+      "Draw 30 scans from the official TotalSegmentator release. Use 18 for training, five for threshold selection, and seven for testing."
+    ],
+    [
+      "Predict a 3D outline",
+      "Compare an average shape made from training masks with a model that uses a voxel’s position and neighboring CT intensities."
+    ],
+    [
+      "Check empty references separately",
+      "Report overlap on all test scans and on scans where the reference contains a spleen. Export native-resolution predicted masks locally."
+    ]
+  ],
+  "facts": [
+    [
+      "30",
+      "CT scans in the study subset"
+    ],
+    [
+      "7",
+      "held-out test scans"
+    ]
+  ],
+  "metrics": [
+    [
+      "dice_present_mean",
+      "Dice: spleen present"
+    ],
+    [
+      "dice_mean",
+      "Dice: all test scans"
+    ]
+  ],
   "chartnote": "Dice measures overlap between the predicted outline and the reference outline. A score of 1 means they match exactly. Two empty masks are counted as a match only in the all-scans view.",
   "accent": "#855135",
   "source": "https://doi.org/10.5281/zenodo.10047292",
   "repo": "https://github.com/RajAlwaysWins/ct-organ-segmentation",
-  "site": "https://rajalwayswins.github.io/ct-organ-segmentation/"
+  "site": "https://rajalwayswins.github.io/ct-organ-segmentation/",
+  "context_heading": "From CT image features to a 3D organ outline",
+  "context": [
+    "A CT scan is made up of small three-dimensional units called voxels. Each voxel records an intensity related to the tissue in that location. The spleen occupies a region of the upper abdomen, so its location and the appearance of neighboring tissue can help identify it. Nearby tissues can have similar intensities, and the part of the body visible in the scan can vary, so either clue can be misleading on its own.",
+    "The research question is whether a model that combines position and local image appearance can produce a better spleen outline on unseen scans than an average outline learned from the training scans. The model makes a prediction at each voxel. The study also asks how the comparison changes when a scan has no spleen marked in its reference outline.",
+    "TotalSegmentator pairs CT volumes with aligned reference masks indicating which voxels belong to each annotated organ. This study uses 30 scans and the spleen masks. The CT intensities and positions supply the model inputs, and the training masks show it which voxels to predict. On seven held-out scans, reference masks let us measure how much the predicted regions overlap the annotated regions. Reporting scans with nonempty references separately shows how well the methods outline a visible, annotated spleen without giving credit for matching empty masks."
+  ],
+  "related_intro": "All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. CT adds a spatial dimension: the model predicts a three-dimensional region, so the test checks where the outline lands.",
+  "related": [
+    [
+      "Blood–brain barrier prediction",
+      "https://rajalwayswins.github.io/blood-brain-barrier-prediction/"
+    ],
+    [
+      "EEG seizure detection",
+      "https://rajalwayswins.github.io/eeg-seizure-detection/"
+    ],
+    [
+      "ECG heart rhythm classification",
+      "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/"
+    ]
+  ]
 }

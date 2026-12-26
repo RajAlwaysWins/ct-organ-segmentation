@@ -1,6 +1,10 @@
 # Outlining the Spleen in 3D CT Scans
 
-A CT scan contains a stack of images. Segmentation identifies which points in that three-dimensional volume belong to an organ. This project trains a small model to outline the spleen and asks how the model compares with a simple average-shape baseline on scans it has not seen.
+A CT scan is made up of small three-dimensional units called voxels. Each voxel records an intensity related to the tissue in that location. The spleen occupies a region of the upper abdomen, so its location and the appearance of neighboring tissue can help identify it. Nearby tissues can have similar intensities, and the part of the body visible in the scan can vary, so either clue can be misleading on its own.
+
+The research question is whether a model that combines position and local image appearance can produce a better spleen outline on unseen scans than an average outline learned from the training scans. The model makes a prediction at each voxel. The study also asks how the comparison changes when a scan has no spleen marked in its reference outline.
+
+TotalSegmentator pairs CT volumes with aligned reference masks indicating which voxels belong to each annotated organ. This study uses 30 scans and the spleen masks. The CT intensities and positions supply the model inputs, and the training masks show it which voxels to predict. On seven held-out scans, reference masks let us measure how much the predicted regions overlap the annotated regions. Reporting scans with nonempty references separately shows how well the methods outline a visible, annotated spleen without giving credit for matching empty masks.
 
 [Interactive project page](https://rajalwayswins.github.io/ct-organ-segmentation/) · [Aggregate results](reports/metrics.json) · [Reproduce the study](#reproduce-the-study)
 
@@ -39,3 +43,11 @@ uv run --locked python build_site.py
 The selected scans, masks, and local predictions are under the ignored `data/` directory. Predictions under `data/predictions/` can be opened alongside the corresponding CT scan in a NIfTI viewer.
 
 Dataset citation: [Wasserthal, TotalSegmentator dataset v2.0.1](https://doi.org/10.5281/zenodo.10047292) and [the accompanying paper](https://doi.org/10.1148/ryai.230024).
+
+## Related studies
+
+All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. CT adds a spatial dimension: the model predicts a three-dimensional region, so the test checks where the outline lands.
+
+- [Blood–brain barrier prediction](https://rajalwayswins.github.io/blood-brain-barrier-prediction/)
+- [EEG seizure detection](https://rajalwayswins.github.io/eeg-seizure-detection/)
+- [ECG heart rhythm classification](https://rajalwayswins.github.io/ecg-heart-rhythm-classification/)
